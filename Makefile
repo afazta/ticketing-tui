@@ -11,8 +11,8 @@ setup:
 compile:
 	$(COMPILE)
 
-run_linux: compile
+run_linux:
 	$(RUNLIN) 
 
-run_windows: compile
+run_windows:
 	$(RUNWIN) 

@@ -17,6 +17,9 @@ git clone --recurse-submodules  https://github.com/afazta/ticketing-tui.git
 make setup
 ```
 ```
+make compile
+```
+```
 make run_windows
 ```
 or
