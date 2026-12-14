@@ -76,7 +76,7 @@ int main() {
         return hbox({
             hbox({
                 emptyElement() | size(WIDTH, EQUAL, 1),
-                text("Github: https://github.com/afazta/ticketing") | color(Color::NavajoWhite3),
+                text("Github: https://github.com/afazta/ticketing-tui") | color(Color::NavajoWhite3),
                 separatorEmpty(),
             }),
             filler(),
