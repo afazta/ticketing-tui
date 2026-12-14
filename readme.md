@@ -26,4 +26,4 @@ or
 ```
 make run_linux
 ```
-This program just a sample project used for my final exam assignment, so this program not for continue and also need C++, Cmake, Make, C to compile this program and dont forget cinema.json, u can rewrite too for the list in cinema.json.
+This program just a sample project used for my final exam assignment, so this program not for continue and also need C++, Cmake, Make, C, Ninja to compile this program and dont forget cinema.json, u can rewrite too for the list in cinema.json.

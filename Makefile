@@ -1,4 +1,4 @@
-SETUP = cmake . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=1
+SETUP = cmake -S . -B build -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=1
 COMPILE = cmake --build build
 RUNWIN = .\out\bin\tiketing.exe
 RUNLIN = ./out/bin/tiketing
