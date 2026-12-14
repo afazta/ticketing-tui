@@ -16,10 +16,10 @@ using namespace ftxui;
 
 
 int main() {
-    DataBioskopUI dataBioskop = {
+    DataCinemaUI dataCinema = {
         .scrollX = 0, .scrollY = 0, .useSort = false
     };
-    if(readingBioskopFile(&dataBioskop) == 0) return -1;
+    if(readingCinemaFile(&dataCinema) == 0) return -1;
 
     auto screen = App::Fullscreen();
     auto title = Renderer([] {
@@ -54,18 +54,18 @@ int main() {
     // }
 
     auto userUI = uiUser(&userContent);
-    auto bioskopUI = BioskopUI(&dataBioskop);
-    auto billsUI = BillsUI(&databills, &userContent, &dataBioskop);
+    auto cinemaUI = CinemaUI(&dataCinema);
+    auto billsUI = BillsUI(&databills, &userContent, &dataCinema);
 
     auto containerMid = Container::Horizontal({
-        userUI, bioskopUI, billsUI
+        userUI, cinemaUI, billsUI
     });
 
     auto comboUI = Renderer(containerMid, [&]{
         auto [w,h] = Terminal::Size();
         return hbox({
             userUI->Render() | size(WIDTH, EQUAL, w / 3),
-            bioskopUI->Render() | size(WIDTH, EQUAL, w / 3),
+            cinemaUI->Render() | size(WIDTH, EQUAL, w / 3),
             billsUI->Render() | size(WIDTH, EQUAL, w / 3)
         }) | yflex;
     });
@@ -146,9 +146,9 @@ int main() {
     userContent.userData.clear();
     userContent.add_user_ui.listGender.clear();
     userContent.add_user_ui.listMembership.clear();
-    dataBioskop.data.clear();
-    dataBioskop.listPositionElement.clear();
-    dataBioskop.selectedFilm.clear();
+    dataCinema.data.clear();
+    dataCinema.listPositionElement.clear();
+    dataCinema.selectedFilm.clear();
     
     return 0;
 }

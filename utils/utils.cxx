@@ -30,11 +30,11 @@ Component SimpleButton(
     });
 }
 
-int readingBioskopFile(DataBioskopUI *databioskop){
-    std::ifstream f("./bioskop.json");
+int readingCinemaFile(DataCinemaUI *datacinema){
+    std::ifstream f("./cinema.json");
     if(!f.is_open()) return 0;
-    databioskop->data = json::parse(f);
-    databioskop->sizeData = databioskop->data.count("title");
+    datacinema->data = json::parse(f);
+    datacinema->sizeData = datacinema->data.count("title");
     // for(auto it: data){
         // it.get<typename ValueTypeCV>()
         // it["title"].get<std::string>();

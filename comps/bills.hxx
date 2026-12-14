@@ -14,4 +14,4 @@ typedef struct {
     ftxui::Box buttonPayPosition;
 }DataBillsUI;
 
-ftxui::Component BillsUI(DataBillsUI *databills, UserContent *usercontent, DataBioskopUI *databioskop);
+ftxui::Component BillsUI(DataBillsUI *databills, UserContent *usercontent, DataCinemaUI *datacinema);

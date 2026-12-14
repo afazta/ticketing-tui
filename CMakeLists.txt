@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.10)
 
 set(PROJECT_NAME "tiketing")
-set(PROJECT_DESCRIPTION "Terminal User Interface Ticket Bioskop")
+set(PROJECT_DESCRIPTION "Terminal User Interface Ticket Cinema")
 set(PROJECT_HOMEPAGE_URL "https://github.com/afazta/")
 
 project(

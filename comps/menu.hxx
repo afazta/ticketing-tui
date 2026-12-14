@@ -23,6 +23,6 @@ typedef struct {
     nlohmann::json data;
     ftxui::Elements listFilmElement;
     std::vector<dPosElement> listPositionElement;
-}DataBioskopUI;
+}DataCinemaUI;
 
-ftxui::Component BioskopUI(DataBioskopUI *databioskop);
+ftxui::Component CinemaUI(DataCinemaUI *datacinema);

@@ -16,26 +16,26 @@
 using namespace nlohmann;
 using namespace ftxui;
 
-void updListBioskop(DataBioskopUI *databioskop) {
-    databioskop->listFilmElement.clear();
-    databioskop->listPositionElement.clear();
-    auto d = databioskop->data;
-    if(databioskop->useSort){
+void updListCinema(DataCinemaUI *datacinema) {
+    datacinema->listFilmElement.clear();
+    datacinema->listPositionElement.clear();
+    auto d = datacinema->data;
+    if(datacinema->useSort){
         std::sort(d.begin(), d.end(), [](const json& a, const json& b){
             return a["date"].get<std::string>() < b["date"].get<std::string>();
         });
     }
     for(auto it: d) {
-        if(!databioskop->search.empty()) {
+        if(!datacinema->search.empty()) {
             std::string title = it["title"].get<std::string>();
-            std::string search = databioskop->search;
+            std::string search = datacinema->search;
             std::transform(title.begin(), title.end(), title.begin(), ::tolower);
             std::transform(search.begin(), search.end(), search.begin(), ::tolower);
-            if(title.find(databioskop->search) == std::string::npos) continue;
+            if(title.find(datacinema->search) == std::string::npos) continue;
         }
-        auto isSelected = std::find(databioskop->selectedFilm.begin(), databioskop->selectedFilm.end(), it["index"].get<int>());
+        auto isSelected = std::find(datacinema->selectedFilm.begin(), datacinema->selectedFilm.end(), it["index"].get<int>());
         auto *box = new Box;
-        databioskop->listFilmElement.push_back(
+        datacinema->listFilmElement.push_back(
             hbox({
                 // separator() | color(Color::Yellow),
                 emptyElement() | size(WIDTH, EQUAL, 1),
@@ -44,20 +44,20 @@ void updListBioskop(DataBioskopUI *databioskop) {
                     text("Release Date   : " + it["date"].get<std::string>()),
                     text("Price          : " + std::to_string(it["price"].get<int>())),
                     text("Start          : " + it["start"].get<std::string>()),
-                    text("Select         : " + static_cast<std::string>(isSelected != databioskop->selectedFilm.end() ? "√" : "☓")),
+                    text("Select         : " + static_cast<std::string>(isSelected != datacinema->selectedFilm.end() ? "√" : "☓")),
                 }),
                 emptyElement() | size(WIDTH, EQUAL, 1),
             }) | reflect(*box)
         );
-        databioskop->listPositionElement.push_back({
+        datacinema->listPositionElement.push_back({
             .index = it["index"].get<int>(),
             .position = box
         });
-        databioskop->listFilmElement.push_back(separator() | color(Color::GrayDark));
+        datacinema->listFilmElement.push_back(separator() | color(Color::GrayDark));
     }
 }
 
-Component BioskopUI(DataBioskopUI *databioskop) {
+Component CinemaUI(DataCinemaUI *datacinema) {
     InputOption optionInputSearch;
     optionInputSearch.multiline = false;
     optionInputSearch.transform = [](InputState i){
@@ -66,16 +66,16 @@ Component BioskopUI(DataBioskopUI *databioskop) {
         i.element |= color(Color::White);
         return i.element;
     };
-    auto inputSearch = Input(&databioskop->search, "search.....", optionInputSearch);
+    auto inputSearch = Input(&datacinema->search, "search.....", optionInputSearch);
 
     auto container = Container::Vertical({
         inputSearch,
     });
 
     auto render = Renderer(container, [
-            inputSearch, databioskop
+            inputSearch, datacinema
         ]{
-            updListBioskop(databioskop);
+            updListCinema(datacinema);
             return vbox({
                 hbox({
                     emptyElement() | size(WIDTH, EQUAL, 1),
@@ -83,49 +83,49 @@ Component BioskopUI(DataBioskopUI *databioskop) {
                     separator() | color(Color::GrayDark),
                     inputSearch->Render(),
                     separator() | color(Color::GrayDark),
-                    text(" ⥮") | reflect(databioskop->positionSort),
+                    text(" ⥮") | reflect(datacinema->positionSort),
                     emptyElement() | size(WIDTH, EQUAL, 1),
                 }),
                 separator() | color(Color::GrayDark),
-                vbox(databioskop->listFilmElement)
+                vbox(datacinema->listFilmElement)
                 | yflex
-                | focusPositionRelative(databioskop->scrollX, databioskop->scrollY)
+                | focusPositionRelative(datacinema->scrollX, datacinema->scrollY)
                 | vscroll_indicator
                 | hscroll_indicator
                 | frame
-                | reflect(databioskop->positionListUI),
+                | reflect(datacinema->positionListUI),
             });
     });
 
     render |= borderStyled(Color::GrayDark);
     
-    render |= CatchEvent([databioskop](Event e){
+    render |= CatchEvent([datacinema](Event e){
         // sorting button
-        bool hovered = databioskop->positionSort.Contain(e.mouse().x, e.mouse().y);
+        bool hovered = datacinema->positionSort.Contain(e.mouse().x, e.mouse().y);
         if(
             hovered &&
             e.is_mouse() &&
             e.mouse().button == Mouse::Left &&
             e.mouse().motion == Mouse::Pressed
         ){
-            databioskop->useSort = !databioskop->useSort;
+            datacinema->useSort = !datacinema->useSort;
             return true;
         }
         
         // scrolling UI
-        hovered = databioskop->positionListUI.Contain(e.mouse().x, e.mouse().y);
-        float scrollY = databioskop->scrollY;
-        float scrollX = databioskop->scrollX;
+        hovered = datacinema->positionListUI.Contain(e.mouse().x, e.mouse().y);
+        float scrollY = datacinema->scrollY;
+        float scrollX = datacinema->scrollX;
         if(hovered && e.is_mouse()){
-            if(e.mouse().button == Mouse::WheelDown) databioskop->scrollY = std::min(1.0, scrollY + 0.05);
-            if(e.mouse().button == Mouse::WheelUp) databioskop->scrollY = std::max(0.0, scrollY - 0.05);
-            if(e.mouse().button == Mouse::WheelLeft) databioskop->scrollX = std::min(1.0, scrollX + 0.05);
-            if(e.mouse().button == Mouse::WheelRight) databioskop->scrollX = std::max(0.0, scrollX - 0.05);
+            if(e.mouse().button == Mouse::WheelDown) datacinema->scrollY = std::min(1.0, scrollY + 0.05);
+            if(e.mouse().button == Mouse::WheelUp) datacinema->scrollY = std::max(0.0, scrollY - 0.05);
+            if(e.mouse().button == Mouse::WheelLeft) datacinema->scrollX = std::min(1.0, scrollX + 0.05);
+            if(e.mouse().button == Mouse::WheelRight) datacinema->scrollX = std::max(0.0, scrollX - 0.05);
             // return true;
         }
 
         // select film
-        for(auto d: databioskop->listPositionElement){
+        for(auto d: datacinema->listPositionElement){
             bool hovered = d.position->Contain(e.mouse().x, e.mouse().y);
             if(
                 hovered &&
@@ -133,13 +133,13 @@ Component BioskopUI(DataBioskopUI *databioskop) {
                 e.mouse().button == Mouse::Left &&
                 e.mouse().motion == Mouse::Pressed
             ){
-                auto found = std::find(databioskop->selectedFilm.begin(), databioskop->selectedFilm.end(), d.index);
-                if(found != databioskop->selectedFilm.end()) {
-                    auto posIdx = std::distance(databioskop->selectedFilm.begin(), found);
-                    databioskop->selectedFilm.erase(databioskop->selectedFilm.begin() + posIdx);
+                auto found = std::find(datacinema->selectedFilm.begin(), datacinema->selectedFilm.end(), d.index);
+                if(found != datacinema->selectedFilm.end()) {
+                    auto posIdx = std::distance(datacinema->selectedFilm.begin(), found);
+                    datacinema->selectedFilm.erase(datacinema->selectedFilm.begin() + posIdx);
                 }
                 else{
-                    databioskop->selectedFilm.push_back(d.index);
+                    datacinema->selectedFilm.push_back(d.index);
                 }
                 return true;
             }

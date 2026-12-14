@@ -28,7 +28,7 @@ Element WrapField(std::string label, std::string value) {
     })->Render();
 }
 
-Component BillsUI(DataBillsUI *databills, UserContent *usercontent, DataBioskopUI *databioskop){
+Component BillsUI(DataBillsUI *databills, UserContent *usercontent, DataCinemaUI *datacinema){
     auto buttonPay = SimpleButton("Pay", true, true, color(Color::Green), &databills->buttonPayPosition);
     buttonPay |= CatchEvent([databills](Event e){
         bool hovered = databills->buttonPayPosition.Contain(e.mouse().x, e.mouse().y);
@@ -43,18 +43,18 @@ Component BillsUI(DataBillsUI *databills, UserContent *usercontent, DataBioskopU
         }
         return false;
     });
-    auto wrapButton = Renderer(buttonPay,[usercontent,databioskop, buttonPay]{
+    auto wrapButton = Renderer(buttonPay,[usercontent,datacinema, buttonPay]{
         return vbox({
             separator() | color(Color::GrayDark),
             buttonPay->Render(),
         });
-    }) | Maybe([usercontent,databioskop]{ return !usercontent->userData.empty() && !databioskop->selectedFilm.empty();});
+    }) | Maybe([usercontent,datacinema]{ return !usercontent->userData.empty() && !datacinema->selectedFilm.empty();});
     auto container = Container::Vertical({
         wrapButton
     });
-    auto render = Renderer(container, [databills, usercontent, databioskop, wrapButton]{
+    auto render = Renderer(container, [databills, usercontent, datacinema, wrapButton]{
         Element content;
-        if (databioskop->selectedFilm.empty() || usercontent->userData.empty()) {
+        if (datacinema->selectedFilm.empty() || usercontent->userData.empty()) {
             databills->lastSeatNumber = 0;
             content = center(text("No user added or films selected yet"));
         }else{
@@ -66,9 +66,9 @@ Component BillsUI(DataBillsUI *databills, UserContent *usercontent, DataBioskopU
             std::string listTitle = "";
             int totalPrice = 0;
             bool hisMember = false;
-            for (auto sf: databioskop->selectedFilm) {
-                listTitle += databioskop->data[sf - 1]["title"].get<std::string>() + ", ";
-                totalPrice += databioskop->data[sf - 1]["price"].get<int>();
+            for (auto sf: datacinema->selectedFilm) {
+                listTitle += datacinema->data[sf - 1]["title"].get<std::string>() + ", ";
+                totalPrice += datacinema->data[sf - 1]["price"].get<int>();
             }
             totalPrice *= sizeUser;
             for (auto ud: usercontent->userData) {

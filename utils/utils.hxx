@@ -4,4 +4,4 @@
 #include <ftxui/screen/box.hpp>
 
 ftxui::Component SimpleButton(std::string name, bool usingflex, bool usingfiller, ftxui::Decorator selfColor, ftxui::Box *box);
-int readingBioskopFile(DataBioskopUI *databioskop);
+int readingCinemaFile(DataCinemaUI *datacinema);
