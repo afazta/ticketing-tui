@@ -1,0 +1,6 @@
+build
+out
+.cache
+# libs/ftxui
+# libs/json*
+compile_commands.json

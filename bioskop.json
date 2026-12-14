@@ -1,0 +1,72 @@
+[
+  {
+    "index": 1,
+    "title": "Boboboy Galaxy",
+    "date": "26-30-02",
+    "start": "02:00 PM",
+    "price": 60000
+  },
+  {
+    "index": 2,
+    "title": "Avengers: Endgame",
+    "date": "27-30-02",
+    "start": "05:00 PM",
+    "price": 75000
+  },
+  {
+    "index": 3,
+    "title": "Spider-Man: No Way Home",
+    "date": "28-30-02",
+    "start": "06:00 PM",
+    "price": 82000
+  },
+  {
+    "index": 4,
+    "title": "The Batman",
+    "date": "01-01-03",
+    "start": "10:00 AM",
+    "price": 95000
+  },
+  {
+    "index": 5,
+    "title": "Jurassic World Dominion",
+    "date": "02-01-03",
+    "start": "08:00 AM",
+    "price": 68000
+  },
+  {
+    "index": 6,
+    "title": "Top Gun: Maverick",
+    "date": "03-01-03",
+    "start": "03:20 AM",
+    "price": 54000
+  },
+  {
+    "index": 7,
+    "title": "Black Panther: Wakanda Forever",
+    "date": "04-01-03",
+    "start": "04:30 AM",
+    "price": 89000
+  },
+  {
+    "index": 8,
+    "title": "Avatar: The Way of Water",
+    "date": "05-01-03",
+    "start": "07:20 AM",
+    "price": 72000
+  },
+  {
+    "index": 9,
+    "title": "Doctor Strange in the Multiverse of Madness",
+    "date": "06-01-03",
+    "start": "01:00 AM",
+    "price": 63000
+  },
+  {
+    "index": 10,
+    "title": "Thor: Love and Thunder",
+    "date": "07-01-03",
+    "start": "03:10 AM",
+    "price": 91000
+  }
+]

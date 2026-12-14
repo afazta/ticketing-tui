@@ -1,0 +1,6 @@
+[submodule "ftxui"]
+	path = libs/ftxui
+	url = https://github.com/ArthurSonzogni/FTXUI.git
+[submodule "jsonnlohman"]
+	path = libs/jsonnlohman
+	url = https://github.com/nlohmann/json.git
