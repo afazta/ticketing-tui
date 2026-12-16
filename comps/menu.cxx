@@ -16,15 +16,18 @@
 using namespace nlohmann;
 using namespace ftxui;
 
+// function for upd list element when search, sorting or nothing happend 
 void updListCinema(DataCinemaUI *datacinema) {
     datacinema->listFilmElement.clear();
     datacinema->listPositionElement.clear();
     auto d = datacinema->data;
+    // state for using sort or not
     if(datacinema->useSort){
         std::sort(d.begin(), d.end(), [](const json& a, const json& b){
             return a["date"].get<std::string>() < b["date"].get<std::string>();
         });
     }
+    // looping for build listing element
     for(auto it: d) {
         if(!datacinema->search.empty()) {
             std::string title = it["title"].get<std::string>();
@@ -57,6 +60,7 @@ void updListCinema(DataCinemaUI *datacinema) {
     }
 }
 
+// page main list cinema  
 Component CinemaUI(DataCinemaUI *datacinema) {
     InputOption optionInputSearch;
     optionInputSearch.multiline = false;

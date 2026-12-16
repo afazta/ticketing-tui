@@ -13,21 +13,23 @@
 #include <user.hxx>
 using namespace ftxui;
 
+// wrapping input and label for user page
 Component WrapInputUser(std::string title, Component comp){
     return Renderer(comp, [title, comp]{
         return hbox({
             emptyElement() | size(WIDTH, EQUAL, 1),
             hbox({
-                text(title ) | xflex,
+                text(title ) | xflex, // label
                 // text(" : "),
                 separator() | color(Color::GrayDark)
             }) | size(WIDTH, EQUAL, 15),
-            comp->Render(),
+            comp->Render(), // input
             emptyElement() | size(WIDTH, EQUAL, 1),
         });
     });
 };
 
+// clearing temporary user data in memory
 void clearFieldInput(UserContent *usercontent) {
     usercontent->add_user_ui.name.clear();
     usercontent->add_user_ui.email.clear();
@@ -37,6 +39,7 @@ void clearFieldInput(UserContent *usercontent) {
     usercontent->add_user_ui.memberSelected = 0;
 }
 
+// page for add user 
 Component addUser(UserContent *usercontent) {
     InputOption optionInputName;
     optionInputName.multiline = false;
@@ -187,6 +190,7 @@ Component addUser(UserContent *usercontent) {
     return render |= Maybe([usercontent] {return usercontent->switchPage;});
 }
 
+// function for update array element
 void updContentUser(UserContent *usercontent) {
     usercontent->listUserElement.clear();
     for(int i = 0; i < usercontent->userData.size(); i++) {
@@ -211,6 +215,7 @@ void updContentUser(UserContent *usercontent) {
     }
 }
 
+// page for listing user group
 Component listUser(UserContent *usercontent) {
     auto switchPage = SimpleButton("Add User", true, true, color(Color::Yellow), &usercontent->list_user_ui.positionAddUserButton);
     
@@ -248,6 +253,8 @@ Component listUser(UserContent *usercontent) {
                 ;
         }
         return vbox({
+            text("User Groups") | center,
+            separator() | color(Color::GrayDark),
             content | yflex,
             separator() | color(Color::GrayDark),
             switchPage->Render()
@@ -269,6 +276,7 @@ Component listUser(UserContent *usercontent) {
     return render |= Maybe([usercontent] {return !usercontent->switchPage;});
 }
 
+// container for all page user
 Component uiUser(UserContent *usercontent) {
     return Container::Stacked({
         listUser(usercontent),

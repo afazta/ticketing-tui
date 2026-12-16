@@ -13,6 +13,7 @@
 
 using namespace ftxui;
 
+// wrapping label and value by data
 Element WrapField(std::string label, std::string value) {
     return Renderer([label,value]{
         return hbox({
@@ -28,6 +29,7 @@ Element WrapField(std::string label, std::string value) {
     })->Render();
 }
 
+// page bills
 Component BillsUI(DataBillsUI *databills, UserContent *usercontent, DataCinemaUI *datacinema){
     auto buttonPay = SimpleButton("Pay", true, true, color(Color::Green), &databills->buttonPayPosition);
     buttonPay |= CatchEvent([databills](Event e){
