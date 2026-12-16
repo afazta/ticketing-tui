@@ -19,11 +19,11 @@ Element WrapField(std::string label, std::string value) {
         return hbox({
             emptyElement() | size(WIDTH, EQUAL, 1),
             hbox({
-                text(label) | size(WIDTH, EQUAL, 15),
+                text(label) | size(WIDTH, EQUAL, 15), // label
                 separator() | color(Color::GrayDark),
             }),
             emptyElement() | size(WIDTH, EQUAL, 1),
-            text(value),
+            text(value), // value from data
             emptyElement() | size(WIDTH, EQUAL, 1),
         });
     })->Render();
@@ -44,7 +44,7 @@ Component BillsUI(DataBillsUI *databills, UserContent *usercontent, DataCinemaUI
             return true;
         }
         return false;
-    });
+    }); // button for paid the struct
     auto wrapButton = Renderer(buttonPay,[usercontent,datacinema, buttonPay]{
         return vbox({
             separator() | color(Color::GrayDark),
@@ -68,18 +68,22 @@ Component BillsUI(DataBillsUI *databills, UserContent *usercontent, DataCinemaUI
             std::string listTitle = "";
             int totalPrice = 0;
             bool hisMember = false;
+            // looping for adding listname and totalPrice
             for (auto sf: datacinema->selectedFilm) {
                 listTitle += datacinema->data[sf - 1]["title"].get<std::string>() + ", ";
                 totalPrice += datacinema->data[sf - 1]["price"].get<int>();
             }
+            // totalPrice di mutiplied by total user who join the group to watch
             totalPrice *= sizeUser;
             for (auto ud: usercontent->userData) {
                 listNameUser += ud.name + ", ";
                 if(ud.memberSelected == 0) hisMember = true;
             }
+            // temporary price for user who have member card
             int tempPrice = 0;
             if(hisMember) tempPrice = totalPrice * 0.25;
             totalPrice -= tempPrice;
+            // list elemt bills
             content = vbox({
                 WrapField("User Groups", listNameUser),
                 separator() | color(Color::GrayDark),
@@ -98,6 +102,7 @@ Component BillsUI(DataBillsUI *databills, UserContent *usercontent, DataCinemaUI
             | frame
             | reflect(databills->billsPosition);
         }
+        // layout for bills ui when ready
         return vbox({
            hcenter(text("Bills")),
            separator() | color(Color::GrayDark),
@@ -107,6 +112,7 @@ Component BillsUI(DataBillsUI *databills, UserContent *usercontent, DataCinemaUI
     });
 
     render |= borderStyled(Color::GrayDark);
+    // function for scrolling bills ui
     render |= CatchEvent([databills](Event event){
         bool hovered = databills->billsPosition.Contain(event.mouse().x, event.mouse().y);
         float scrollY = databills->scrollY;
